@@ -4,10 +4,10 @@ import PartSearch from "./PartSearch";
 import RegisterMachine from "./RegisterMachine";
 import AddPart from "./AddPart";
 import MachinePartsList from "./MachinePartsList";
-import { Cpu, Package } from "lucide-react";
+import { Cpu, PlusCircle, Search, ClipboardList,Factory } from "lucide-react";
 
 const LandingPage = () => {
-  const [activeComponent, setActiveComponent] = useState("partSearch"); // Initial state is PartSearch
+  const [activeComponent, setActiveComponent] = useState("partSearch");
 
   const handleButtonClick = (component) => {
     setActiveComponent(component);
@@ -19,88 +19,106 @@ const LandingPage = () => {
 
       <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
         <header className="mb-10">
-          <h1 className="text-3xl font-extrabold text-slate-900">
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
             Operations Dashboard
           </h1>
-          <p className="text-slate-600">
-            Manage your industrial machines and specialized parts.
+          <p className="text-slate-600 mt-2">
+            Manage your industrial machines and specialized parts inventory.
           </p>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column: Search & Quick Actions */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Conditional rendering */}
-            {activeComponent === "partSearch" && <PartSearch />}
-            {activeComponent === "registerMachine" && <RegisterMachine />}
-            {activeComponent === "addNewPart" && <AddPart />}
-            {activeComponent === "machinePartsList" && <MachinePartsList />}
+            
+            {/* Display Area for Active Component */}
+            <div className="transition-all duration-300">
+              {activeComponent === "partSearch" && <PartSearch />}
+              {activeComponent === "registerMachine" && <RegisterMachine />}
+              {activeComponent === "addNewPart" && <AddPart />}
+              {activeComponent === "machinePartsList" && <MachinePartsList />}
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Action Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              
+              {/* Register Machine - Blue */}
               <div
-                className="p-6 bg-blue-600 text-white rounded-xl shadow-lg hover:bg-blue-700 cursor-pointer transition"
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "registerMachine" 
+                  ? "bg-blue-600 text-white border-blue-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-blue-500 hover:shadow-lg"
+                }`}
                 onClick={() => handleButtonClick("registerMachine")}
               >
-                <Cpu className="mb-4" size={32} />
+                <Cpu className={`mb-4 ${activeComponent === 'registerMachine' ? 'text-blue-100' : 'text-blue-600'}`} size={32} />
                 <h3 className="text-lg font-bold">Register Machine</h3>
-                <p className="text-blue-100 text-sm">
+                <p className={`text-sm mt-1 ${activeComponent === 'registerMachine' ? 'text-blue-100' : 'text-slate-500'}`}>
                   Add a new unit to a specific site location.
                 </p>
               </div>
+
+              {/* Add New Part - Emerald */}
               <div
-                className="p-6 bg-emerald-600 text-white rounded-xl shadow-lg hover:bg-emerald-700 cursor-pointer transition"
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "addNewPart" 
+                  ? "bg-emerald-600 text-white border-emerald-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-emerald-500 hover:shadow-lg"
+                }`}
                 onClick={() => handleButtonClick("addNewPart")}
               >
-                <Package className="mb-4" size={32} />
+                <PlusCircle className={`mb-4 ${activeComponent === 'addNewPart' ? 'text-emerald-100' : 'text-emerald-600'}`} size={32} />
                 <h3 className="text-lg font-bold">Add New Part</h3>
-                <p className="text-emerald-100 text-sm">
+                <p className={`text-sm mt-1 ${activeComponent === 'addNewPart' ? 'text-emerald-100' : 'text-slate-500'}`}>
                   Upload part specs and technical PDF drawings.
                 </p>
               </div>
+
+              {/* Search By Part - Indigo */}
               <div
-                className="p-6 bg-emerald-600 text-white rounded-xl shadow-lg hover:bg-emerald-700 cursor-pointer transition"
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "partSearch" 
+                  ? "bg-black text-white border-slate-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-black hover:shadow-lg"
+                }`}
                 onClick={() => handleButtonClick("partSearch")}
               >
-                <Package className="mb-4" size={32} />
+                <Search className={`mb-4 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-black'}`} size={32} />
                 <h3 className="text-lg font-bold">Search By Part</h3>
-                <p className="text-emerald-100 text-sm">
-                   Use the part search to find and manage existing parts in your inventory.
+                <p className={`text-sm mt-1 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-slate-500'}`}>
+                   Find specific components by their part number.
                 </p>
               </div>
+
+              {/* Search By Machine/Site - Violet */}
               <div
-                className="p-6 bg-emerald-600 text-white rounded-xl shadow-lg hover:bg-emerald-700 cursor-pointer transition"
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "machinePartsList" 
+                  ? "bg-orange-600 text-white border-orange-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-orange-500 hover:shadow-lg"
+                }`}
                 onClick={() => handleButtonClick("machinePartsList")}
               >
-                <Package className="mb-4" size={32} />
-                <h3 className="text-lg font-bold">Search By Machine and Site</h3>
-                <p className="text-emerald-100 text-sm">
-                   Use the machine name and site to find and manage existing parts in your inventory.
+                <ClipboardList className={`mb-4 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-orange-600'}`} size={32} />
+                <h3 className="text-lg font-bold">Site Inventory</h3>
+                <p className={`text-sm mt-1 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-slate-700'}`}>
+                   View all parts associated with a specific machine and site.
                 </p>
               </div>
+
             </div>
           </div>
 
-          {/* Right Column: Stats/Sidebar */}
+          {/* Right Column: Stats */}
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-              <h3 className="font-bold text-slate-800 mb-4">Quick Stats</h3>
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+              <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <Factory size={18} className="text-slate-400" />
+                Quick Stats
+              </h3>
               <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Total Machines</span>
-                  <span className="font-mono font-bold text-blue-600">24</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Active Parts</span>
-                  <span className="font-mono font-bold text-blue-600">
-                    1,402
-                  </span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-slate-500">Unlinked Parts</span>
-                  <span className="font-mono font-bold text-orange-500">
-                    12
-                  </span>
-                </div>
+                <StatItem label="Total Machines" value="24" color="text-blue-600" />
+                <StatItem label="Active Parts" value="1,402" color="text-emerald-600" />
+                <StatItem label="Unlinked Parts" value="12" color="text-orange-500" />
               </div>
             </div>
           </div>
@@ -109,5 +127,13 @@ const LandingPage = () => {
     </div>
   );
 };
+
+// Small helper component for Stats
+const StatItem = ({ label, value, color }) => (
+  <div className="flex justify-between items-center border-b border-slate-50 pb-2">
+    <span className="text-slate-500 text-sm font-medium">{label}</span>
+    <span className={`font-mono font-bold ${color}`}>{value}</span>
+  </div>
+);
 
 export default LandingPage;
