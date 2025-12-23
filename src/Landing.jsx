@@ -64,6 +64,38 @@ const LandingPage = () => {
             {/* Action Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               
+              {/* Search By Part - Indigo */}
+              <div
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "partSearch" 
+                  ? "bg-black text-white border-slate-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-black hover:shadow-lg"
+                }`}
+                onClick={() => handleButtonClick("partSearch")}
+              >
+                <Search className={`mb-4 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-black'}`} size={32} />
+                <h3 className="text-lg font-bold">Search By Part</h3>
+                <p className={`text-sm mt-1 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-slate-500'}`}>
+                   Find specific components by their part number.
+                </p>
+              </div>
+
+              {/* Search By Machine/Site - Violet */}
+              <div
+                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
+                  activeComponent === "machinePartsList" 
+                  ? "bg-orange-600 text-white border-orange-400 scale-[1.02]" 
+                  : "bg-white text-slate-800 border-transparent hover:border-orange-500 hover:shadow-lg"
+                }`}
+                onClick={() => handleButtonClick("machinePartsList")}
+              >
+                <ClipboardList className={`mb-4 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-orange-600'}`} size={32} />
+                <h3 className="text-lg font-bold">Site Inventory</h3>
+                <p className={`text-sm mt-1 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-slate-700'}`}>
+                   View all parts associated with a specific machine and site.
+                </p>
+              </div>
+              
               {/* Register Machine - Blue */}
               <div
                 className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
@@ -96,37 +128,6 @@ const LandingPage = () => {
                 </p>
               </div>
 
-              {/* Search By Part - Indigo */}
-              <div
-                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
-                  activeComponent === "partSearch" 
-                  ? "bg-black text-white border-slate-400 scale-[1.02]" 
-                  : "bg-white text-slate-800 border-transparent hover:border-black hover:shadow-lg"
-                }`}
-                onClick={() => handleButtonClick("partSearch")}
-              >
-                <Search className={`mb-4 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-black'}`} size={32} />
-                <h3 className="text-lg font-bold">Search By Part</h3>
-                <p className={`text-sm mt-1 ${activeComponent === 'partSearch' ? 'text-slate-100' : 'text-slate-500'}`}>
-                   Find specific components by their part number.
-                </p>
-              </div>
-
-              {/* Search By Machine/Site - Violet */}
-              <div
-                className={`p-6 rounded-xl shadow-md transition-all cursor-pointer border-2 ${
-                  activeComponent === "machinePartsList" 
-                  ? "bg-orange-600 text-white border-orange-400 scale-[1.02]" 
-                  : "bg-white text-slate-800 border-transparent hover:border-orange-500 hover:shadow-lg"
-                }`}
-                onClick={() => handleButtonClick("machinePartsList")}
-              >
-                <ClipboardList className={`mb-4 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-orange-600'}`} size={32} />
-                <h3 className="text-lg font-bold">Site Inventory</h3>
-                <p className={`text-sm mt-1 ${activeComponent === 'machinePartsList' ? 'text-orange-100' : 'text-slate-700'}`}>
-                   View all parts associated with a specific machine and site.
-                </p>
-              </div>
 
             </div>
           </div>
