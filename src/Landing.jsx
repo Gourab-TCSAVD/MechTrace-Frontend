@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import Navbar from "./Navbar";
+
 import PartSearch from "./PartSearch";
 import RegisterMachine from "./RegisterMachine";
 import AddPart from "./AddPart";
@@ -35,8 +35,6 @@ const LandingPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <Navbar />
-
       <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
         <header className="mb-10 flex justify-between items-end">
           <div>
