@@ -57,7 +57,7 @@ const PartSearch = () => {
               <p className="mt-2 text-slate-600">{part.description}</p>
             </div>
             <a
-              href={`http://localhost:8000/parts/${part.uuid}/view`}
+              href={`http://localhost:8000/parts/${part.uuid}/drawing`} 
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 bg-slate-100 text-slate-700 px-3 py-2 rounded hover:bg-slate-200 transition"
@@ -70,5 +70,8 @@ const PartSearch = () => {
     </div>
   );
 };
+
+
+
 
 export default PartSearch;

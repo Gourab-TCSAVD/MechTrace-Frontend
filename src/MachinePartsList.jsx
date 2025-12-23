@@ -79,7 +79,7 @@ const MachinePartsList = () => {
                     </div>
                   </div>
                   <a 
-                    href={`http://localhost:8000/parts/${part.uuid}/view`}
+                    href={`http://localhost:8000/parts/${part.uuid}/drawing`}
                     target="_blank"
                     className="flex items-center gap-1 text-blue-600 hover:text-blue-800 text-sm font-medium"
                   >
