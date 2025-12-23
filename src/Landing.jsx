@@ -1,13 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import Navbar from "./Navbar";
 import PartSearch from "./PartSearch";
 import RegisterMachine from "./RegisterMachine";
 import AddPart from "./AddPart";
 import MachinePartsList from "./MachinePartsList";
-import { Cpu, PlusCircle, Search, ClipboardList,Factory } from "lucide-react";
+import { Cpu, PlusCircle, Search, Factory, ClipboardList, RefreshCw } from "lucide-react";
 
 const LandingPage = () => {
   const [activeComponent, setActiveComponent] = useState("partSearch");
+  const [stats, setStats] = useState({ total_machines: 0, total_parts: 0, unlinked_parts: 0 });
+  const [loadingStats, setLoadingStats] = useState(true);
+
+    // Function to fetch actual data from DB
+  const fetchStats = async () => {
+    setLoadingStats(true);
+    try {
+      const response = await axios.get("http://localhost:8000/inventory/stats");
+      setStats(response.data);
+    } catch (error) {
+      console.error("Error fetching stats:", error);
+    } finally {
+      setLoadingStats(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchStats();
+  }, []);
 
   const handleButtonClick = (component) => {
     setActiveComponent(component);
@@ -18,13 +38,18 @@ const LandingPage = () => {
       <Navbar />
 
       <main className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-        <header className="mb-10">
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-            Operations Dashboard
-          </h1>
-          <p className="text-slate-600 mt-2">
-            Manage your industrial machines and specialized parts inventory.
-          </p>
+        <header className="mb-10 flex justify-between items-end">
+          <div>
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Operations Dashboard</h1>
+            <p className="text-slate-600 mt-2">Manage your industrial machines and specialized parts inventory.</p>
+          </div>
+          <button 
+            onClick={fetchStats} 
+            className="p-2 text-slate-400 hover:text-blue-600 transition-colors"
+            title="Refresh Stats"
+          >
+            <RefreshCw size={20} className={loadingStats ? "animate-spin" : ""} />
+          </button>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -33,8 +58,8 @@ const LandingPage = () => {
             {/* Display Area for Active Component */}
             <div className="transition-all duration-300">
               {activeComponent === "partSearch" && <PartSearch />}
-              {activeComponent === "registerMachine" && <RegisterMachine />}
-              {activeComponent === "addNewPart" && <AddPart />}
+              {activeComponent === "registerMachine" && <RegisterMachine onSuccess={fetchStats} />}
+              {activeComponent === "addNewPart" && <AddPart onSuccess={fetchStats} />}
               {activeComponent === "machinePartsList" && <MachinePartsList />}
             </div>
 
@@ -110,16 +135,19 @@ const LandingPage = () => {
 
           {/* Right Column: Stats */}
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
-              <h3 className="font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 sticky top-10">
+              <h3 className="font-bold text-slate-800 mb-6 flex items-center gap-2">
                 <Factory size={18} className="text-slate-400" />
-                Quick Stats
+                Live Inventory Stats
               </h3>
-              <div className="space-y-4">
-                <StatItem label="Total Machines" value="24" color="text-blue-600" />
-                <StatItem label="Active Parts" value="1,402" color="text-emerald-600" />
-                <StatItem label="Unlinked Parts" value="12" color="text-orange-500" />
+              <div className="space-y-6">
+                <StatItem label="Total Machines" value={stats.total_machines} color="text-blue-600" loading={loadingStats} />
+                <StatItem label="Active Parts" value={stats.total_parts} color="text-emerald-600" loading={loadingStats} />
+                <StatItem label="Unlinked Parts" value={stats.unlinked_parts} color="text-orange-500" loading={loadingStats} />
               </div>
+              <p className="mt-8 text-xs text-slate-400 leading-relaxed">
+                Unlinked parts are components not yet assigned to a machine.
+              </p>
             </div>
           </div>
         </div>
@@ -129,10 +157,14 @@ const LandingPage = () => {
 };
 
 // Small helper component for Stats
-const StatItem = ({ label, value, color }) => (
-  <div className="flex justify-between items-center border-b border-slate-50 pb-2">
+const StatItem = ({ label, value, color, loading }) => (
+  <div className="flex justify-between items-center border-b border-slate-50 pb-3">
     <span className="text-slate-500 text-sm font-medium">{label}</span>
-    <span className={`font-mono font-bold ${color}`}>{value}</span>
+    {loading ? (
+      <div className="h-6 w-10 bg-slate-100 animate-pulse rounded"></div>
+    ) : (
+      <span className={`font-mono text-xl font-bold ${color}`}>{value.toLocaleString()}</span>
+    )}
   </div>
 );
 
