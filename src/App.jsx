@@ -3,6 +3,7 @@ import Navbar from "./Navbar";
 import LandingPage from "./Landing";
 import Machines from "./Machines";
 import Parts from "./Parts";
+import NotFound from './NotFound';
 
 function App() {
   return (
@@ -19,7 +20,7 @@ function App() {
             <Route path="/parts" element={<Parts />} />
             
             {/* Optional: 404 Redirect */}
-            <Route path="*" element={<div className="p-10 text-center text-gray-500">Page Not Found</div>} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       </div>
