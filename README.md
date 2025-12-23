@@ -29,7 +29,7 @@ Make sure you have Node.js and npm installed. If you don't have them, you can in
 1. Clone this repository:
 
    ```bash
-   git clone https://github.com/your-username/mechtrace.git
+   git clone https://github.com/Gourab-TCSAVD/MechTrace-Frontend
    cd mechtrace
    ```
 
@@ -47,7 +47,7 @@ To start the development server and launch the app in your browser:
 npm start
 ```
 
-The application will be available at [http://localhost:3000](http://localhost:3000).
+The application will be available at [http://localhost:5173](http://localhost:5173).
 
 ### Backend Requirements
 
